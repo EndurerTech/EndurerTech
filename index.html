@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Endurer Technology</title>
+  <meta name="description" content="Endurer Technology. Hosting and software development, built to last.">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #050508;
+      --text: #e8e8f2;
+      --dim: #555570;
+      --accent: #7c6aef;
+      --cyan: #00e5cc;
+      --pink: #ff5090;
+      --surface: rgba(10,10,18,0.85);
+    }
+
+    html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: #1a1a2e #050508; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* galaxy is fixed behind entire page */
+    #galaxy {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    .page-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      padding: 1.5rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      mix-blend-mode: difference;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 3rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text);
+      position: relative;
+      cursor: pointer;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px; left: 0;
+      width: 0; height: 1px;
+      background: var(--text);
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      flex-direction: column;
+      gap: 6px;
+      padding: 4px;
+    }
+
+    .nav-toggle span {
+      width: 22px; height: 1.5px;
+      background: var(--text);
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 2rem;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(4rem, 12vw, 10rem);
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      line-height: 0.9;
+      mix-blend-mode: difference;
+    }
+
+    .hero-word {
+      display: block;
+      opacity: 0;
+      transform: translateY(100px) rotateX(-40deg);
+      animation: word-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      transform-origin: center bottom;
+    }
+
+    .hero-word:nth-child(2) { animation-delay: 0.2s; }
+    .hero-word:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes word-in { to { opacity: 1; transform: none; } }
+
+    .hero-accent {
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      margin-top: 3rem;
+      font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+      color: var(--dim);
+      max-width: 440px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.8;
+      opacity: 0;
+      animation: fade-in 1s 1.2s forwards;
+    }
+
+    @keyframes fade-in { to { opacity: 1; } }
+
+    .hero-cta {
+      margin-top: 2.5rem;
+      opacity: 0;
+      animation: fade-in 1s 1.6s forwards;
+    }
+
+    .hero-cta a {
+      display: inline-block;
+      padding: 1rem 3rem;
+      border: 1px solid rgba(124, 106, 239, 0.4);
+      border-radius: 60px;
+      font-size: 0.82rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      background: none;
+    }
+
+    .hero-cta a::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: -1;
+    }
+
+    .hero-cta a:hover {
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 0 60px rgba(124, 106, 239, 0.2);
+    }
+
+    .hero-cta a:hover::before { transform: scaleX(1); }
+
+    .hero-scroll-line {
+      position: absolute;
+      bottom: 0; left: 50%;
+      width: 1px; height: 80px;
+      transform: translateX(-50%);
+      overflow: hidden;
+      opacity: 0;
+      animation: fade-in 1s 2s forwards;
+    }
+
+    .hero-scroll-line::after {
+      content: '';
+      position: absolute;
+      top: -100%; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+      animation: line-drop 2s ease-in-out infinite;
+    }
+
+    @keyframes line-drop { 0% { top: -100%; } 100% { top: 100%; } }
+
+    /* ─── MARQUEE ─── */
+    .strip {
+      padding: 1.5rem 0;
+      border-top: 1px solid rgba(255,255,255,0.04);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      overflow: hidden;
+      background: rgba(5,5,8,0.6);
+      backdrop-filter: blur(12px);
+    }
+
+    .strip-track {
+      display: flex;
+      gap: 5rem;
+      width: max-content;
+      animation: slide 50s linear infinite;
+    }
+
+    .strip-track span {
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--dim);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    @keyframes slide { to { transform: translateX(-50%); } }
+
+    /* ─── SECTION GLASS ─── */
+    .glass-section {
+      background: rgba(5,5,8,0.65);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(255,255,255,0.03);
+    }
+
+    section { padding: 8rem 3rem; position: relative; }
+    .container { max-width: 1300px; margin: 0 auto; }
+
+    /* reveal */
+    [data-r] {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    [data-r].in { opacity: 1; transform: none; }
+
+    /* ─── SERVICES — expanding panels ─── */
+    .svc-section { padding: 10rem 3rem; }
+
+    .svc-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 3rem;
+    }
+
+    .svc-panels {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .svc-panel {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .svc-panel:last-child {
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .svc-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2.5rem 0;
+      transition: padding 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .svc-panel.open .svc-panel-head {
+      padding-bottom: 1.5rem;
+    }
+
+    .svc-panel-left {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    .svc-num {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--dim);
+      font-family: monospace;
+      min-width: 40px;
+    }
+
+    .svc-panel h3 {
+      font-size: clamp(1.5rem, 3vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      transition: color 0.4s;
+    }
+
+    .svc-panel:hover h3,
+    .svc-panel.open h3 { color: var(--cyan); }
+
+    .svc-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      flex-shrink: 0;
+    }
+
+    .svc-toggle svg {
+      width: 16px; height: 16px;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      color: var(--dim);
+    }
+
+    .svc-panel.open .svc-toggle {
+      border-color: var(--accent);
+      background: rgba(124,106,239,0.1);
+    }
+
+    .svc-panel.open .svc-toggle svg {
+      transform: rotate(45deg);
+      color: var(--accent);
+    }
+
+    .svc-panel-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s;
+      opacity: 0;
+    }
+
+    .svc-panel.open .svc-panel-body {
+      max-height: 400px;
+      opacity: 1;
+    }
+
+    .svc-panel-inner {
+      display: grid;
+      grid-template-columns: 40px 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+    }
+
+    .svc-panel-inner p {
+      color: var(--dim);
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    /* ─── ETHOS ─── */
+    .ethos-section {
+      padding: 10rem 3rem;
+      text-align: center;
+    }
+
+    .ethos-title {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      margin-bottom: 2rem;
+    }
+
+    .ethos-body {
+      color: var(--dim);
+      font-size: 1.15rem;
+      line-height: 1.9;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* ─── PROCESS — terminal style ─── */
+    .term-section { padding: 10rem 3rem; }
+
+    .term-title {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      margin-bottom: 4rem;
+    }
+
+    .terminal {
+      background: rgba(8,8,16,0.8);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      overflow: hidden;
+      max-width: 900px;
+    }
+
+    .term-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 1rem 1.5rem;
+      background: rgba(255,255,255,0.02);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .term-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+    }
+
+    .term-dot:nth-child(1) { background: #ff5f57; }
+    .term-dot:nth-child(2) { background: #ffbd2e; }
+    .term-dot:nth-child(3) { background: #28c840; }
+
+    .term-bar span {
+      margin-left: 1rem;
+      font-size: 0.72rem;
+      color: var(--dim);
+      letter-spacing: 0.05em;
+    }
+
+    .term-body {
+      padding: 2rem;
+      font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+      font-size: 0.85rem;
+      line-height: 2.2;
+    }
+
+    .term-line {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.4s, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .term-line.typed { opacity: 1; transform: none; }
+
+    .term-prompt { color: var(--cyan); }
+    .term-cmd { color: var(--text); }
+    .term-flag { color: var(--accent); }
+    .term-comment { color: var(--dim); font-style: italic; }
+    .term-output { color: rgba(255,255,255,0.4); padding-left: 1.5rem; }
+    .term-success { color: var(--cyan); padding-left: 1.5rem; }
+
+    .term-cursor {
+      display: inline-block;
+      width: 8px; height: 16px;
+      background: var(--accent);
+      animation: blink-cursor 1s step-end infinite;
+      vertical-align: text-bottom;
+      margin-left: 2px;
+    }
+
+    @keyframes blink-cursor {
+      50% { opacity: 0; }
+    }
+
+    /* ─── CTA ─── */
+    .cta-section {
+      padding: 12rem 3rem;
+      text-align: center;
+    }
+
+    .cta-section h2 {
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      line-height: 0.95;
+      margin-bottom: 2rem;
+    }
+
+    .cta-outline {
+      -webkit-text-stroke: 1.5px var(--text);
+      color: transparent;
+      transition: all 0.6s;
+    }
+
+    .cta-section:hover .cta-outline {
+      -webkit-text-stroke-color: var(--accent);
+      filter: drop-shadow(0 0 40px rgba(124,106,239,0.3));
+    }
+
+    .cta-section p {
+      color: var(--dim);
+      font-size: 1rem;
+      max-width: 400px;
+      margin: 0 auto 3rem;
+      line-height: 1.8;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.2rem 3rem;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 60px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      font-family: inherit;
+    }
+
+    .cta-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 60px rgba(124,106,239,0.35);
+    }
+
+    .cta-btn svg {
+      width: 18px; height: 18px;
+      transition: transform 0.4s;
+    }
+
+    .cta-btn:hover svg { transform: translateX(4px); }
+
+    /* ─── CONTACT MODAL ─── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      padding: 2rem;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal {
+      background: #0c0c16;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 540px;
+      position: relative;
+      overflow: hidden;
+      transform: translateY(40px) scale(0.95);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-overlay.open .modal {
+      transform: none;
+    }
+
+    .modal-glow {
+      position: absolute;
+      top: -100px; left: 50%;
+      transform: translateX(-50%);
+      width: 300px; height: 200px;
+      background: radial-gradient(ellipse, rgba(124,106,239,0.12), transparent 70%);
+      pointer-events: none;
+    }
+
+    .modal-header {
+      padding: 2.5rem 2.5rem 0;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: none;
+      color: var(--dim);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+
+    .modal-close:hover {
+      border-color: rgba(255,255,255,0.15);
+      color: var(--text);
+    }
+
+    .modal-close svg { width: 16px; height: 16px; }
+
+    .modal-header h3 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-header p {
+      color: var(--dim);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .modal-body {
+      padding: 2rem 2.5rem 2.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-family: inherit;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      outline: none;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(124,106,239,0.1);
+    }
+
+    /* custom select */
+    .custom-select {
+      position: relative;
+    }
+
+    .custom-select-trigger {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      padding-right: 2.5rem;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      user-select: none;
+      position: relative;
+    }
+
+    .custom-select-trigger::after {
+      content: '';
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      width: 8px;
+      height: 8px;
+      border-right: 1.5px solid var(--dim);
+      border-bottom: 1.5px solid var(--dim);
+      transform: translateY(-65%) rotate(45deg);
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .custom-select.open .custom-select-trigger {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(124,106,239,0.1);
+      border-radius: 10px 10px 0 0;
+    }
+
+    .custom-select.open .custom-select-trigger::after {
+      transform: translateY(-25%) rotate(-135deg);
+      border-color: var(--accent);
+    }
+
+    .custom-select-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: rgba(12,12,24,0.97);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(124,106,239,0.15);
+      border-top: none;
+      border-radius: 0 0 10px 10px;
+      overflow: hidden;
+      z-index: 50;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-4px);
+      transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+    }
+
+    .custom-select.open .custom-select-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .custom-select-option {
+      padding: 0.75rem 1rem;
+      font-size: 0.92rem;
+      color: var(--dim);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      position: relative;
+    }
+
+    .custom-select-option:hover {
+      background: rgba(124,106,239,0.08);
+      color: var(--text);
+    }
+
+    .custom-select-option.selected {
+      color: var(--accent);
+    }
+
+    .custom-select-option.selected::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--accent);
+    }
+
+    .custom-select-option + .custom-select-option {
+      border-top: 1px solid rgba(255,255,255,0.03);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(255,255,255,0.15);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 1rem;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      font-family: inherit;
+      margin-top: 0.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .form-submit:hover {
+      box-shadow: 0 0 40px rgba(124,106,239,0.3);
+      transform: translateY(-1px);
+    }
+
+    .form-submit.sent {
+      background: var(--cyan);
+      pointer-events: none;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 4rem 3rem 2rem;
+      border-top: 1px solid rgba(255,255,255,0.04);
+      background: rgba(5,5,8,0.8);
+      backdrop-filter: blur(12px);
+    }
+
+    .footer-inner {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      flex-wrap: wrap;
+      gap: 3rem;
+    }
+
+    .footer-left { max-width: 300px; }
+    .footer-left .logo { margin-bottom: 1rem; }
+    .footer-left p { color: var(--dim); font-size: 0.85rem; line-height: 1.7; }
+
+    .footer-cols { display: flex; gap: 5rem; }
+    .footer-col h4 { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1.25rem; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+    .footer-col a { color: var(--dim); font-size: 0.85rem; transition: color 0.3s; cursor: pointer; }
+    .footer-col a:hover { color: var(--text); }
+
+    .footer-bottom {
+      max-width: 1300px;
+      margin: 3rem auto 0;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.04);
+      font-size: 0.72rem;
+      color: var(--dim);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1000px) {
+      .svc-panel-inner { grid-template-columns: 40px 1fr; }
+      .footer-cols { gap: 3rem; }
+    }
+
+    @media (max-width: 700px) {
+      nav { padding: 1.25rem 1.5rem; }
+      .nav-links { display: none; }
+      .nav-toggle { display: flex; }
+
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        background: rgba(5,5,8,0.97);
+        backdrop-filter: blur(24px);
+        padding: 2rem;
+        gap: 1.5rem;
+        border-bottom: 1px solid rgba(255,255,255,0.04);
+        mix-blend-mode: normal;
+      }
+
+      section { padding: 5rem 1.5rem; }
+      .svc-panel-left { gap: 1.5rem; }
+      .svc-panel-inner { grid-template-columns: 1fr; }
+      .svc-num { display: none; }
+      .svc-panel-inner > :first-child { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; }
+      .footer-cols { flex-wrap: wrap; gap: 2rem; }
+      .modal { border-radius: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="galaxy"></canvas>
+
+  <div class="page-content">
+
+    <!-- NAV -->
+    <nav>
+      <div class="logo">Endurer</div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#ethos">About</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a class="open-modal">Contact</a></li>
+      </ul>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>
+          <span class="hero-word">Become</span>
+          <span class="hero-word">an</span>
+          <span class="hero-word hero-accent">Endurer.</span>
+        </h1>
+        <p class="hero-sub">Hosting and software development, built to last.</p>
+        <div class="hero-cta">
+          <a class="open-modal">Become an Endurer</a>
+        </div>
+      </div>
+      <div class="hero-scroll-line"></div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="strip">
+      <div class="strip-track" id="strip">
+        <span>Hosting</span><span>Software</span><span>Domains</span><span>Email</span>
+        <span>React</span><span>Node.js</span><span>TypeScript</span>
+        <span>Docker</span><span>PostgreSQL</span><span>Linux</span>
+        <span>Go</span><span>Python</span><span>Nginx</span>
+      </div>
+    </div>
+
+    <!-- SERVICES — expanding accordion panels -->
+    <section id="services" class="svc-section glass-section">
+      <div class="container">
+        <div class="svc-label" data-r>What We Build</div>
+        <div class="svc-panels" data-r>
+          <div class="svc-panel open">
+            <div class="svc-panel-head">
+              <div class="svc-panel-left">
+                <span class="svc-num">01</span>
+                <h3>Hosting</h3>
+              </div>
+              <div class="svc-toggle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              </div>
+            </div>
+            <div class="svc-panel-body">
+              <div class="svc-panel-inner">
+                <div></div>
+                <p>Servers and infrastructure for your websites, apps, and services. We set it up, keep it running, and deal with the problems so you don't have to.</p>
+              </div>
+            </div>
+          </div>
+          <div class="svc-panel">
+            <div class="svc-panel-head">
+              <div class="svc-panel-left">
+                <span class="svc-num">02</span>
+                <h3>Software Solutions</h3>
+              </div>
+              <div class="svc-toggle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              </div>
+            </div>
+            <div class="svc-panel-body">
+              <div class="svc-panel-inner">
+                <div></div>
+                <p>Custom software built around what you actually need. Websites, web apps, internal tools, APIs, or full platforms. If you can describe it, we can build it.</p>
+              </div>
+            </div>
+          </div>
+          <div class="svc-panel">
+            <div class="svc-panel-head">
+              <div class="svc-panel-left">
+                <span class="svc-num">03</span>
+                <h3>Domains & Email</h3>
+              </div>
+              <div class="svc-toggle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              </div>
+            </div>
+            <div class="svc-panel-body">
+              <div class="svc-panel-inner">
+                <div></div>
+                <p>Domain registration, DNS management, and email setup for your business. Get your name online and a professional inbox to go with it.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ETHOS — simple and honest -->
+    <section id="ethos" class="ethos-section glass-section">
+      <div class="container">
+        <h2 class="ethos-title" data-r>Built to last.</h2>
+        <p class="ethos-body" data-r>We build software and run infrastructure. No hype, no buzzword soup. Just reliable systems that work when you need them. If something breaks, we fix it. If you need it built, we build it right.</p>
+      </div>
+    </section>
+
+    <!-- PROCESS — terminal style -->
+    <section id="process" class="term-section glass-section">
+      <div class="container">
+        <h2 class="term-title" data-r>How we work.</h2>
+        <div class="terminal" data-r id="terminal">
+          <div class="term-bar">
+            <div class="term-dot"></div>
+            <div class="term-dot"></div>
+            <div class="term-dot"></div>
+            <span>endurer</span>
+          </div>
+          <div class="term-body">
+            <div class="term-line" data-tl><span class="term-prompt">$ </span><span class="term-cmd">endurer plan</span></div>
+            <div class="term-line" data-tl><span class="term-output">Figure out what you need. No guesswork.</span></div>
+            <div class="term-line" data-tl><span class="term-success">&#10003; Scope locked.</span></div>
+            <div class="term-line" data-tl><br></div>
+            <div class="term-line" data-tl><span class="term-prompt">$ </span><span class="term-cmd">endurer build</span></div>
+            <div class="term-line" data-tl><span class="term-output">Write the code. Ship working software.</span></div>
+            <div class="term-line" data-tl><span class="term-success">&#10003; Deployed.</span></div>
+            <div class="term-line" data-tl><br></div>
+            <div class="term-line" data-tl><span class="term-prompt">$ </span><span class="term-cmd">endurer run</span></div>
+            <div class="term-line" data-tl><span class="term-output">Keep it running. Fix what breaks.</span></div>
+            <div class="term-line" data-tl><span class="term-success">&#10003; Online.</span></div>
+            <div class="term-line" data-tl><span class="term-prompt">$ </span><span class="term-cursor"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+      <h2 data-r>
+        <span>Ready to</span><br>
+        <span class="cta-outline">become</span><br>
+        <span>an Endurer?</span>
+      </h2>
+      <p data-r>Hosting, software, or both. Let's talk.</p>
+      <div data-r>
+        <button class="cta-btn open-modal">
+          Become an Endurer
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-left">
+          <div class="logo">Endurer</div>
+          <p>Hosting and software development, built to last.</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="#services">Hosting</a></li>
+              <li><a href="#services">Software</a></li>
+              <li><a href="#services">Domains & Email</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="#">About</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a class="open-modal">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="#">Privacy</a></li>
+              <li><a href="#">Terms</a></li>
+              <li><a href="#">SLA</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 Endurer Technology</div>
+    </footer>
+
+  </div><!-- .page-content -->
+
+  <!-- CONTACT MODAL -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <div class="modal-glow"></div>
+      <div class="modal-header">
+        <button class="modal-close" id="modal-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+        <h3>Become an Endurer</h3>
+        <p>Tell us about your project. We'll get back to you within 24 hours.</p>
+      </div>
+      <div class="modal-body">
+        <form id="contact-form">
+          <div class="form-group">
+            <label for="cf-name">Name</label>
+            <input type="text" id="cf-name" name="name" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label>What do you need?</label>
+            <div class="custom-select" id="cf-select">
+              <input type="hidden" name="service" id="cf-service" value="hosting">
+              <div class="custom-select-trigger">Hosting</div>
+              <div class="custom-select-dropdown">
+                <div class="custom-select-option selected" data-value="hosting">Hosting</div>
+                <div class="custom-select-option" data-value="software">Software Solutions</div>
+                <div class="custom-select-option" data-value="domains-email">Domains & Email</div>
+                <div class="custom-select-option" data-value="multiple">Multiple Services</div>
+                <div class="custom-select-option" data-value="other">Something Else</div>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="cf-message">Tell us about your project</label>
+            <textarea id="cf-message" name="message" placeholder="What are you building? What's the timeline? Any specific tech requirements?" required></textarea>
+          </div>
+          <button type="submit" class="form-submit" id="form-submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function() {
+    'use strict';
+
+    /* ════════════════════════════════════════
+       GALAXY — fixed background for entire page
+       ════════════════════════════════════════ */
+    const galaxy = document.getElementById('galaxy');
+    const gCtx = galaxy.getContext('2d');
+    let gW, gH;
+    const gMouse = { x: -9999, y: -9999 };
+    const stars = [];
+    const shootingStars = [];
+    const nebulae = [];
+
+    function resizeGalaxy() {
+      gW = galaxy.width = window.innerWidth;
+      gH = galaxy.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeGalaxy);
+    resizeGalaxy();
+
+    const layers = [
+      { count: Math.min(200, Math.floor(gW * gH / 4000)), speed: 0.08, sizeRange: [0.4, 1.2], opacity: [0.15, 0.5] },
+      { count: Math.min(100, 80), speed: 0.15, sizeRange: [0.8, 2], opacity: [0.3, 0.7] },
+      { count: Math.min(40, 30), speed: 0.25, sizeRange: [1.5, 3], opacity: [0.5, 1] },
+    ];
+
+    for (const layer of layers) {
+      for (let i = 0; i < layer.count; i++) {
+        stars.push({
+          x: Math.random() * gW, y: Math.random() * gH,
+          size: layer.sizeRange[0] + Math.random() * (layer.sizeRange[1] - layer.sizeRange[0]),
+          baseOpacity: layer.opacity[0] + Math.random() * (layer.opacity[1] - layer.opacity[0]),
+          twinkleSpeed: 0.5 + Math.random() * 2,
+          twinkleOffset: Math.random() * Math.PI * 2,
+          speed: layer.speed,
+          drift: (Math.random() - 0.5) * 0.15,
+          color: Math.random() > 0.85 ? (Math.random() > 0.5 ? '124,106,239' : '0,229,204') : '200,200,240',
+        });
+      }
+    }
+
+    for (let i = 0; i < 6; i++) {
+      nebulae.push({
+        x: Math.random() * gW, y: Math.random() * gH,
+        radius: 100 + Math.random() * 250,
+        color: ['124,106,239','0,229,204','255,80,144','80,60,180','0,180,160','100,80,200'][i],
+        opacity: 0.008 + Math.random() * 0.015,
+        driftX: (Math.random() - 0.5) * 0.08, driftY: (Math.random() - 0.5) * 0.08,
+        pulseSpeed: 0.3 + Math.random() * 0.5,
+        pulseOffset: Math.random() * Math.PI * 2,
+      });
+    }
+
+    function spawnShootingStar() {
+      if (shootingStars.length > 3) return;
+      const angle = -0.3 - Math.random() * 0.5;
+      shootingStars.push({
+        x: Math.random() * gW * 1.2, y: -10 + Math.random() * gH * 0.3,
+        length: 60 + Math.random() * 120,
+        speed: 6 + Math.random() * 10,
+        angle, vx: Math.cos(angle), vy: Math.sin(angle),
+        opacity: 0.6 + Math.random() * 0.4,
+        life: 1, decay: 0.008 + Math.random() * 0.012,
+      });
+    }
+
+    document.addEventListener('mousemove', e => { gMouse.x = e.clientX; gMouse.y = e.clientY; });
+
+    let lastShoot = 0;
+
+    function drawGalaxy(time) {
+      gCtx.clearRect(0, 0, gW, gH);
+      const t = time * 0.001;
+
+      for (const n of nebulae) {
+        n.x += n.driftX; n.y += n.driftY;
+        if (n.x < -n.radius) n.x = gW + n.radius;
+        if (n.x > gW + n.radius) n.x = -n.radius;
+        if (n.y < -n.radius) n.y = gH + n.radius;
+        if (n.y > gH + n.radius) n.y = -n.radius;
+        const pulse = 1 + Math.sin(t * n.pulseSpeed + n.pulseOffset) * 0.3;
+        const grad = gCtx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.radius * pulse);
+        grad.addColorStop(0, `rgba(${n.color},${n.opacity * 2})`);
+        grad.addColorStop(0.5, `rgba(${n.color},${n.opacity})`);
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+        gCtx.fillStyle = grad;
+        gCtx.fillRect(n.x - n.radius * pulse, n.y - n.radius * pulse, n.radius * pulse * 2, n.radius * pulse * 2);
+      }
+
+      for (const s of stars) {
+        s.x += s.drift; s.y += s.speed;
+        if (s.y > gH + 5) { s.y = -5; s.x = Math.random() * gW; }
+        if (s.x < -5) s.x = gW + 5;
+        if (s.x > gW + 5) s.x = -5;
+        const dx = gMouse.x - s.x, dy = gMouse.y - s.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 200 && dist > 1) {
+          const force = (200 - dist) / 200 * 0.6;
+          s.x += (dx / dist) * force; s.y += (dy / dist) * force;
+        }
+        const twinkle = 0.5 + 0.5 * Math.sin(t * s.twinkleSpeed + s.twinkleOffset);
+        const alpha = s.baseOpacity * twinkle;
+        gCtx.beginPath();
+        gCtx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+        gCtx.fillStyle = `rgba(${s.color},${alpha})`;
+        gCtx.fill();
+        if (s.size > 1.8 && alpha > 0.4) {
+          gCtx.beginPath();
+          gCtx.arc(s.x, s.y, s.size * 3, 0, Math.PI * 2);
+          gCtx.fillStyle = `rgba(${s.color},${alpha * 0.08})`;
+          gCtx.fill();
+        }
+      }
+
+      if (gMouse.x > 0) {
+        const nearby = stars.filter(s => Math.hypot(gMouse.x - s.x, gMouse.y - s.y) < 150);
+        for (let i = 0; i < nearby.length; i++) {
+          for (let j = i + 1; j < nearby.length; j++) {
+            const d = Math.hypot(nearby[i].x - nearby[j].x, nearby[i].y - nearby[j].y);
+            if (d < 100) {
+              gCtx.beginPath();
+              gCtx.moveTo(nearby[i].x, nearby[i].y);
+              gCtx.lineTo(nearby[j].x, nearby[j].y);
+              gCtx.strokeStyle = `rgba(124,106,239,${0.08 * (1 - d / 100)})`;
+              gCtx.lineWidth = 0.5;
+              gCtx.stroke();
+            }
+          }
+        }
+      }
+
+      if (time - lastShoot > 2000 + Math.random() * 4000) { spawnShootingStar(); lastShoot = time; }
+      for (let i = shootingStars.length - 1; i >= 0; i--) {
+        const ss = shootingStars[i];
+        ss.x += ss.vx * ss.speed; ss.y += ss.vy * ss.speed; ss.life -= ss.decay;
+        if (ss.life <= 0 || ss.x > gW + 50 || ss.y > gH + 50) { shootingStars.splice(i, 1); continue; }
+        const tailX = ss.x - ss.vx * ss.length * ss.life;
+        const tailY = ss.y - ss.vy * ss.length * ss.life;
+        const grad = gCtx.createLinearGradient(tailX, tailY, ss.x, ss.y);
+        grad.addColorStop(0, 'rgba(255,255,255,0)');
+        grad.addColorStop(1, `rgba(200,200,255,${ss.opacity * ss.life})`);
+        gCtx.beginPath(); gCtx.moveTo(tailX, tailY); gCtx.lineTo(ss.x, ss.y);
+        gCtx.strokeStyle = grad; gCtx.lineWidth = 1.5 * ss.life; gCtx.stroke();
+        gCtx.beginPath(); gCtx.arc(ss.x, ss.y, 2 * ss.life, 0, Math.PI * 2);
+        gCtx.fillStyle = `rgba(255,255,255,${ss.opacity * ss.life * 0.8})`; gCtx.fill();
+      }
+
+      requestAnimationFrame(drawGalaxy);
+    }
+    requestAnimationFrame(drawGalaxy);
+
+    /* ════════════════════════════════════════
+       ACCORDION PANELS
+       ════════════════════════════════════════ */
+    document.querySelectorAll('.svc-panel-head').forEach(head => {
+      head.addEventListener('click', () => {
+        const panel = head.parentElement;
+        const wasOpen = panel.classList.contains('open');
+        document.querySelectorAll('.svc-panel').forEach(p => p.classList.remove('open'));
+        if (!wasOpen) panel.classList.add('open');
+      });
+    });
+
+    /* ════════════════════════════════════════
+       SCROLL REVEALS
+       ════════════════════════════════════════ */
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('in'); revealObs.unobserve(entry.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('[data-r]').forEach(el => revealObs.observe(el));
+
+    /* ════════════════════════════════════════
+       TERMINAL TYPEWRITER
+       ════════════════════════════════════════ */
+    const termObs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const lines = entry.target.querySelectorAll('[data-tl]');
+        lines.forEach((line, i) => {
+          setTimeout(() => line.classList.add('typed'), i * 200);
+        });
+        termObs.unobserve(entry.target);
+      });
+    }, { threshold: 0.2 });
+
+    const terminal = document.getElementById('terminal');
+    if (terminal) termObs.observe(terminal);
+
+    /* ════════════════════════════════════════
+       CUSTOM SELECT
+       ════════════════════════════════════════ */
+    const csWrap = document.getElementById('cf-select');
+    const csTrigger = csWrap.querySelector('.custom-select-trigger');
+    const csHidden = document.getElementById('cf-service');
+    const csOptions = csWrap.querySelectorAll('.custom-select-option');
+
+    csTrigger.addEventListener('click', () => csWrap.classList.toggle('open'));
+
+    csOptions.forEach(opt => {
+      opt.addEventListener('click', () => {
+        csOptions.forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected');
+        csTrigger.textContent = opt.textContent;
+        csHidden.value = opt.dataset.value;
+        csWrap.classList.remove('open');
+      });
+    });
+
+    document.addEventListener('click', e => {
+      if (!csWrap.contains(e.target)) csWrap.classList.remove('open');
+    });
+
+    /* ════════════════════════════════════════
+       CONTACT MODAL
+       ════════════════════════════════════════ */
+    const overlay = document.getElementById('modal-overlay');
+
+    function openModal() {
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.open-modal').forEach(btn => {
+      btn.addEventListener('click', e => { e.preventDefault(); openModal(); });
+    });
+
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+
+    overlay.addEventListener('click', e => {
+      if (e.target === overlay) closeModal();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal();
+    });
+
+    // form submission — mailto fallback
+    document.getElementById('contact-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('cf-name').value;
+      const service = document.getElementById('cf-service').value;
+      const message = document.getElementById('cf-message').value;
+
+      const subject = encodeURIComponent('New Endurer Inquiry - ' + service);
+      const body = encodeURIComponent(
+        'Name: ' + name + '\n' +
+        'Service: ' + service + '\n\n' +
+        message
+      );
+
+      const btn = document.getElementById('form-submit');
+      btn.textContent = 'Opening mail client...';
+      btn.classList.add('sent');
+
+      window.location.href = 'mailto:hello@endurer.tech?subject=' + subject + '&body=' + body;
+
+      setTimeout(() => {
+        btn.textContent = 'Sent!';
+        setTimeout(() => {
+          btn.textContent = 'Send Message';
+          btn.classList.remove('sent');
+          closeModal();
+          e.target.reset();
+        }, 2000);
+      }, 1000);
+    });
+
+    /* ════════════════════════════════════════
+       NAV + MOBILE + MARQUEE + ANCHORS
+       ════════════════════════════════════════ */
+    document.getElementById('nav-toggle').addEventListener('click', () => {
+      document.getElementById('nav-links').classList.toggle('open');
+    });
+
+    document.querySelectorAll('.nav-links a[href^="#"]').forEach(a => {
+      a.addEventListener('click', () => document.getElementById('nav-links').classList.remove('open'));
+    });
+
+    const strip = document.getElementById('strip');
+    strip.innerHTML += strip.innerHTML;
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+    });
+
+  })();
+  </script>
+</body>
+</html>
