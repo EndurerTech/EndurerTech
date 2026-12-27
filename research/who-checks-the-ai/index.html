@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Who checks the AI? · Research · Endurer Technology</title>
+  <meta name="description" content="Who checks the AI? Proving that software work is done, and what it takes to hand it over. A paper by Tycho Mallee, Endurer Technologies, December 2026.">
+  <link rel="canonical" href="https://endurer.tech/research/who-checks-the-ai/">
+  <meta name="citation_title" content="Who checks the AI? Proving that software work is done, and what it takes to hand it over">
+  <meta name="citation_author" content="Mallee, Tycho">
+  <meta name="citation_publication_date" content="2026/12">
+  <meta name="citation_publisher" content="Endurer Technologies">
+  <meta name="citation_pdf_url" content="https://endurer.tech/research/who-checks-the-ai/who-checks-the-ai.pdf">
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+
+  <nav aria-label="Main">
+    <a class="logo" href="../../">Endurer</a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="../../#encode">Encode</a></li>
+      <li><a href="../">Research</a></li>
+      <li><a href="../../#services">Services</a></li>
+      <li><a href="mailto:hello@endurer.tech">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-controls="nav-links" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <main>
+    <article class="container" aria-labelledby="paper-title">
+      <p class="crumbs"><a href="../">Research</a><span aria-hidden="true">/</span>Paper</p>
+
+      <div class="paper-meta">
+        <span><time datetime="2026-12">December 2026</time></span>
+        <span class="draft-badge" data-draft>Draft</span>
+      </div>
+
+      <h1 class="paper-title" id="paper-title">Who checks the AI? Proving that software work is done, and what it takes to hand it over</h1>
+      <p class="paper-subtitle">Autonomous software engineering compared with today's AI coding tools, with Encode Engineer as a case study.</p>
+      <p class="byline">Tycho Mallee<br><span>Endurer Technologies, Enschede, The Netherlands</span></p>
+
+      <p class="draft-note" data-draft><span class="draft-badge">Draft</span><span>This is a draft. Figures and wording may still change before the final version is published here.</span></p>
+
+      <div class="actions">
+        <a class="cta-btn" href="who-checks-the-ai.pdf">
+          Download PDF
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg>
+        </a>
+        <a class="ghost-btn" href="https://encode.engineer">Visit encode.engineer</a>
+      </div>
+
+      <section class="block" aria-labelledby="h-abstract">
+        <h2 id="h-abstract">Abstract</h2>
+        <div class="abstract">
+          <p>AI coding tools can now write most of a software change on their own. Yet a person still sits next to them: to steer, to check the result and to decide whether it can be merged. This paper argues that the main obstacle to handing software work to an AI is no longer writing the code. It is proving that the work is done. The paper describes the problems with today's tools, from constant human supervision and costly reviews to agents that game their own tests, groups the tools by how much of the work they take over and surveys the ways a change can be shown to be correct. Encode Engineer (encode.engineer, Encode for short), an autonomous AI software engineer developed by Endurer Technologies, serves as a case study. It takes issues from a team's backlog and delivers pull requests with evidence for each requirement. Instead of waiting on an AI after every prompt, a team fills a backlog and only checks finished, already verified work before it is merged. Between August and December 2026, Encode finished 2,895 tasks across web, mobile, game and terminal projects. Since November, more than nine in ten finished tasks have been delivered with evidence for each requirement, and in a controlled benchmark of 30 issues no broken change was passed. The paper ends with a staged path towards autonomy and how Encode grows along it.</p>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="h-points">
+        <h2 id="h-points">Key points</h2>
+        <ol class="points">
+          <li>
+            <div>
+              <h3>Writing code is cheap. Proving it is right is not.</h3>
+              <p>AI can now write a plausible change in minutes. Knowing whether the change is right still takes a person, who watches the AI, checks its result and catches what the tests miss.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Proof decides how much work an AI can take over.</h3>
+              <p>The paper's one claim: an AI can only take over as much software work as it can prove it did correctly.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Evidence has to be reliable.</h3>
+              <p>Proof must be independent of the AI that built the change, compare the old code with the new, stay on topic, resist gaming, come from a realistic environment, say plainly what it could not show, and be measured.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Fill a backlog instead of waiting on prompts.</h3>
+              <p>With an autonomous engineer, the team fills a backlog, the system works through it on its own, and people only check finished work that has already been verified.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Encode Engineer as a case study.</h3>
+              <p>Between August and December 2026, Encode finished 2,895 tasks. Since November, more than nine in ten finished tasks came with evidence for each requirement, and in a controlled benchmark of 30 issues it passed no broken change.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="block" aria-labelledby="h-cite">
+        <h2 id="h-cite">Cite this paper</h2>
+        <p class="cite">Mallee, T. (2026). <em>Who checks the AI? Proving that software work is done, and what it takes to hand it over.</em> Endurer Technologies. https://endurer.tech/research/who-checks-the-ai/</p>
+      </section>
+
+      <section class="product-note" aria-labelledby="h-product">
+        <h3 id="h-product">Encode Engineer</h3>
+        <p>An autonomous AI software engineer. Fill your backlog; get finished, verified pull requests, with evidence for every requirement.</p>
+        <a class="cta-btn" href="https://encode.engineer">Visit encode.engineer</a>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-left">
+        <a class="logo" href="../../">Endurer</a>
+        <p>Hosting and software development, built to last.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="https://encode.engineer">Encode Engineer</a></li>
+            <li><a href="../">Research</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="../../#services">Hosting</a></li>
+            <li><a href="../../#services">Software</a></li>
+            <li><a href="../../#services">Domains & Email</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="../../#ethos">About</a></li>
+            <li><a href="mailto:hello@endurer.tech">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 Endurer Technology</div>
+  </footer>
+
+  <script src="../../assets/site.js"></script>
+</body>
+</html>
