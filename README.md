@@ -48,7 +48,15 @@ Copy `research/who-checks-the-ai/` to a new folder, edit its `index.html`, and a
 ## Deploy
 
 The site runs on the "Endurer - Endurer.tech .net .nl" server on the Endurer Hosting panel (nginx
-static-site egg). Its web root is `/www`. The server has no Git repository configured, so the
-files there were uploaded by hand. To publish, upload `index.html`, `assets/` and `research/` into
-`/www` through the panel's file manager (or SFTP), keeping the folder structure. No restart is needed
-for static files.
+static-site egg) in release mode: on every start it downloads `endurer-site.tar.gz` from the newest
+GitHub release of this repository, empties its web root `/www` and unpacks the archive there.
+
+To publish:
+
+1. Merge to `main` and push.
+2. On `main`, run `scripts/release.sh vX.Y.Z` (the next version). It packs `index.html`, `assets/`
+   and `research/` (never `README.md` or `scripts/`) and creates the GitHub release.
+3. Restart the server in the panel. endurer.tech, .nl, .net and .org serve the new release.
+
+To roll back, delete the bad release on GitHub (the server then takes the previous one) or set the
+server's `GIT_RELEASE_VERSION` to an older tag, and restart.
