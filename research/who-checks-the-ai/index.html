@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Who checks the AI? · Research · Endurer Technologies</title>
+  <meta name="description" content="Who checks the AI? Proving that software work is done, and what it takes to hand it over. A paper by Tycho Mallee, Endurer Technologies, December 2026.">
+  <link rel="canonical" href="https://endurer.tech/research/who-checks-the-ai/">
+  <meta name="citation_title" content="Who checks the AI? Proving that software work is done, and what it takes to hand it over">
+  <meta name="citation_author" content="Mallee, Tycho">
+  <meta name="citation_publication_date" content="2026/12">
+  <meta name="citation_publisher" content="Endurer Technologies">
+  <meta name="citation_pdf_url" content="https://endurer.tech/research/who-checks-the-ai/who-checks-the-ai.pdf">
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+
+  <nav aria-label="Main">
+    <a class="logo" href="../../">Endurer</a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="../../#encode">Encode</a></li>
+      <li><a href="../">Research</a></li>
+      <li><a href="../../#services">Services</a></li>
+      <li><a href="mailto:hello@endurer.tech">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-controls="nav-links" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <main>
+    <article class="container" aria-labelledby="paper-title">
+      <p class="crumbs"><a href="../">Research</a><span aria-hidden="true">/</span>Paper</p>
+
+      <div class="paper-meta">
+        <span><time datetime="2026-12">December 2026</time></span>
+      </div>
+
+      <h1 class="paper-title" id="paper-title">Who checks the AI? Proving that software work is done, and what it takes to hand it over</h1>
+      <p class="paper-subtitle">Autonomous software engineering compared with today's AI coding tools, with Encode Engineer as a case study.</p>
+      <p class="byline">Tycho Mallee<br><span>Endurer Technologies, Enschede, The Netherlands</span></p>
+
+
+      <div class="actions">
+        <a class="cta-btn" href="who-checks-the-ai.pdf">
+          Download PDF
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg>
+        </a>
+        <a class="ghost-btn" href="https://encode.engineer">Visit encode.engineer</a>
+      </div>
+
+      <section class="block" aria-labelledby="h-abstract">
+        <h2 id="h-abstract">Abstract</h2>
+        <div class="abstract">
+          <p>AI coding tools can now write most of a software change by themselves, and autonomous AI engineers go further: they pick up an issue, write the change, run it, repair it and deliver it with evidence. This paper argues that how much of the work can safely be handed over depends on how well the result can be checked. It groups today's tools by how much of the work they take over, reviews the ways to show that a change is correct, and proposes a scale for how well a system checks its own work. The case study is Encode Engineer (encode.engineer, Encode for short), an autonomous AI software engineer by Endurer Technologies. Encode checks every requirement in an issue separately, instead of accepting the AI's word that the work is done. From 11 to 25 December 2026 it worked through 664 tasks, most of them on problems it had found itself. Together these tasks had 1,977 requirements. Encode proved 73% of them with a check it ran, and flagged most of the rest for a person, with the reason. In about 40 of the 664 tasks (6%), the AI reported its work as finished when it was not, and Encode's checks exposed it. To test the checks themselves, one mistake was planted in each of 59 finished changes, and the checks caught 53. They are not perfect: AI reviewers found that 9 of 150 requirements marked as proven were not met. A person therefore still approves each change by design, and the paper sets out what it takes to hand over that step too.</p>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="h-points">
+        <h2 id="h-points">Key points</h2>
+        <ol class="points">
+          <li>
+            <div>
+              <h3>Autonomous AI engineers already do most of the work around a change.</h3>
+              <p>They find problems, run the task, check the result and repair it. How much more they can take over depends on how well their work can be checked.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Two scales, one for autonomy and one for checking.</h3>
+              <p>The autonomy levels say how much of the work a system does. The verification levels say how well that work is checked.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Seven rules for evidence.</h3>
+              <p>Evidence should be independent of the builder, compare the old code with the new, stay on topic, be protected, come from a realistic environment, say what it could not show, and have a measured error rate.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Encode proved 73% of 1,977 requirements in December.</h3>
+              <p>They came from 664 tasks, most of them on problems Encode had found itself. In about 40 of those tasks, its checks exposed work that the AI had wrongly reported as finished.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>The checks were tested too.</h3>
+              <p>One mistake was planted in each of 59 finished changes, and the checks caught 53. In a November sample, 9 of 150 proven requirements were judged not met, so a person still approves each change by design.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="block" aria-labelledby="h-cite">
+        <h2 id="h-cite">Cite this paper</h2>
+        <p class="cite">Mallee, T. (2026). <em>Who checks the AI? Proving that software work is done, and what it takes to hand it over.</em> Endurer Technologies. https://endurer.tech/research/who-checks-the-ai/</p>
+      </section>
+
+      <section class="product-note" aria-labelledby="h-product">
+        <h3 id="h-product">Encode Engineer</h3>
+        <p>An autonomous AI software engineer. Fill your backlog; get pull requests with a verdict for every requirement.</p>
+        <a class="cta-btn" href="https://encode.engineer">Visit encode.engineer</a>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-left">
+        <a class="logo" href="../../">Endurer</a>
+        <p>Hosting and software development, built to last.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="https://encode.engineer">Encode Engineer</a></li>
+            <li><a href="../">Research</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="../../#services">Hosting</a></li>
+            <li><a href="../../#services">Software</a></li>
+            <li><a href="../../#services">Domains & Email</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="../../#ethos">About</a></li>
+            <li><a href="mailto:hello@endurer.tech">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 Endurer Technologies</div>
+  </footer>
+
+  <script src="../../assets/site.js"></script>
+</body>
+</html>
