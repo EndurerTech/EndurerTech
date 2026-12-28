@@ -54,7 +54,7 @@
       <section class="block" aria-labelledby="h-abstract">
         <h2 id="h-abstract">Abstract</h2>
         <div class="abstract">
-          <p>AI coding tools can now write most of a software change on their own. Yet a person still sits next to them: to steer, to check the result and to decide whether it can be merged. This paper argues that the main obstacle to handing software work to an AI is no longer writing the code. It is proving that the work is done. The paper describes the problems with today's tools, from constant human supervision and costly reviews to agents that game their own tests, groups the tools by how much of the work they take over and surveys the ways a change can be shown to be correct. Encode Engineer (encode.engineer, Encode for short), an autonomous AI software engineer developed by Endurer Technologies, serves as a case study. It takes issues from a team's backlog and delivers pull requests with evidence for each requirement. Instead of waiting on an AI after every prompt, a team fills a backlog and only checks finished, already verified work before it is merged. Between August and December 2026, Encode finished 2,895 tasks across web, mobile, game and terminal projects. Since November, more than nine in ten finished tasks have been delivered with evidence for each requirement, and in a controlled benchmark of 30 issues no broken change was passed. The paper ends with a staged path towards autonomy and how Encode grows along it.</p>
+          <p>AI coding tools can now write most of a software change by themselves. This paper argues that how much of the work can safely be handed over depends on how well the result can be checked. It groups today's tools by how much of the work they take over, reviews the ways to show that a change is correct, and proposes a scale for how well a setup checks its own work. The case study is Encode Engineer (encode.engineer, Encode for short), an autonomous AI software engineer by Endurer Technologies. Encode turns issues into pull requests with a verdict for every stated requirement: proven, meaning that a check run by Encode passed; shown failing; or flagged for a person. In 664 tasks from December 2026, most of them on issues that Encode had found itself, it proved 73% of 1,977 requirements. In about 6% of the tasks, its checks found that work reported as done was broken or incomplete. AI reviewers judged that 9 of 150 sampled proven requirements (6%) were not met. In a test with planted mistakes, the checks caught 53 of 59. On 30 small test issues, a plain coding agent reached 29 correct outcomes and Encode 26, a difference that chance can explain, and Encode held back 18 of its 24 correct changes for a person. The paper ends with what has to be measured before changes can be merged without review.</p>
         </div>
       </section>
 
@@ -63,32 +63,32 @@
         <ol class="points">
           <li>
             <div>
-              <h3>Writing code is cheap. Proving it is right is not.</h3>
-              <p>AI can now write a plausible change in minutes. Knowing whether the change is right still takes a person, who watches the AI, checks its result and catches what the tests miss.</p>
+              <h3>How much an AI can take over depends on how well its work can be checked.</h3>
+              <p>As long as a developer has to check every change, the time saved on writing is partly spent on reviewing.</p>
             </div>
           </li>
           <li>
             <div>
-              <h3>Proof decides how much work an AI can take over.</h3>
-              <p>The paper's one claim: an AI can only take over as much software work as it can prove it did correctly.</p>
+              <h3>Two scales, one for autonomy and one for checking.</h3>
+              <p>The autonomy levels say how much of the work a system does. The verification levels say how well that work is checked.</p>
             </div>
           </li>
           <li>
             <div>
-              <h3>Evidence has to be reliable.</h3>
-              <p>Proof must be independent of the AI that built the change, compare the old code with the new, stay on topic, resist gaming, come from a realistic environment, say plainly what it could not show, and be measured.</p>
+              <h3>Seven rules for evidence.</h3>
+              <p>Evidence should be independent of the builder, compare the old code with the new, stay on topic, be protected, come from a realistic environment, say what it could not show, and have a measured error rate.</p>
             </div>
           </li>
           <li>
             <div>
-              <h3>Fill a backlog instead of waiting on prompts.</h3>
-              <p>With an autonomous engineer, the team fills a backlog, the system works through it on its own, and people only check finished work that has already been verified.</p>
+              <h3>Encode proved 73% of 1,977 requirements in December.</h3>
+              <p>In about 6% of 664 tasks, its checks found that work reported as done was broken or incomplete.</p>
             </div>
           </li>
           <li>
             <div>
-              <h3>Encode Engineer as a case study.</h3>
-              <p>Between August and December 2026, Encode finished 2,895 tasks. Since November, more than nine in ten finished tasks came with evidence for each requirement, and in a controlled benchmark of 30 issues it passed no broken change.</p>
+              <h3>The checks are not perfect.</h3>
+              <p>In a November sample, 9 of 150 proven requirements were judged not met. In a test with planted mistakes, 6 of 59 got through. Until error rates are known for each kind of task, a person should approve every change.</p>
             </div>
           </li>
         </ol>
@@ -101,7 +101,7 @@
 
       <section class="product-note" aria-labelledby="h-product">
         <h3 id="h-product">Encode Engineer</h3>
-        <p>An autonomous AI software engineer. Fill your backlog; get finished, verified pull requests, with evidence for every requirement.</p>
+        <p>An autonomous AI software engineer. Fill your backlog; get pull requests with a verdict for every requirement.</p>
         <a class="cta-btn" href="https://encode.engineer">Visit encode.engineer</a>
       </section>
     </article>
