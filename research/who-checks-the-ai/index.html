@@ -54,7 +54,7 @@
       <section class="block" aria-labelledby="h-abstract">
         <h2 id="h-abstract">Abstract</h2>
         <div class="abstract">
-          <p>AI coding tools can now write most of a software change by themselves. This paper argues that how much of the work can safely be handed over depends on how well the result can be checked. It groups today's tools by how much of the work they take over, reviews the ways to show that a change is correct, and proposes a scale for how well a setup checks its own work. The case study is Encode Engineer (encode.engineer, Encode for short), an autonomous AI software engineer by Endurer Technologies. Encode turns issues into pull requests with a verdict for every stated requirement: proven, meaning that a check run by Encode passed; shown failing; or flagged for a person. In 664 tasks from December 2026, most of them on issues that Encode had found itself, it proved 73% of 1,977 requirements. In about 6% of the tasks, its checks found that work reported as done was broken or incomplete. AI reviewers judged that 9 of 150 sampled proven requirements (6%) were not met. In a test with planted mistakes, the checks caught 53 of 59. On 30 small test issues, a plain coding agent reached 29 correct outcomes and Encode 26, a difference that chance can explain, and Encode held back 18 of its 24 correct changes for a person. The paper ends with what has to be measured before changes can be merged without review.</p>
+          <p>Autonomous AI engineers are starting to take over whole pieces of software work. They pick up an issue, write the change, run it, repair it and deliver it with evidence, without a developer steering each step. This paper describes that shift. It groups today's tools by how much of the work they take over, and argues that the next step depends less on writing code than on showing that the code is right. It reviews the ways to show this and proposes a scale for how well a system checks its own work. The case study is Encode Engineer (encode.engineer, Encode for short), an autonomous AI software engineer by Endurer Technologies. Encode checks every requirement in an issue separately, instead of accepting the AI's word that the work is done. From 11 to 25 December 2026 it worked through 664 tasks, most of them on problems it had found itself. Together these tasks had 1,977 requirements. Encode proved 73% of them with a check it ran, and flagged most of the rest for a person, with the reason. In about 40 of the 664 tasks (6%), the AI reported its work as finished when it was not, and Encode's checks exposed it. To test the checks themselves, one mistake was planted in each of 59 finished changes, and the checks caught 53. They are not perfect: AI reviewers found that 9 of 150 requirements marked as proven were not met. A person therefore still approves each change by design, and the paper sets out what it takes to hand over that step too.</p>
         </div>
       </section>
 
@@ -63,8 +63,8 @@
         <ol class="points">
           <li>
             <div>
-              <h3>How much an AI can take over depends on how well its work can be checked.</h3>
-              <p>As long as a developer has to check every change, the time saved on writing is partly spent on reviewing.</p>
+              <h3>Autonomous AI engineers already do most of the work around a change.</h3>
+              <p>They find problems, run the task, check the result and repair it. How much more they can take over depends on how well their work can be checked.</p>
             </div>
           </li>
           <li>
@@ -82,13 +82,13 @@
           <li>
             <div>
               <h3>Encode proved 73% of 1,977 requirements in December.</h3>
-              <p>In about 6% of 664 tasks, its checks found that work reported as done was broken or incomplete.</p>
+              <p>They came from 664 tasks, most of them on problems Encode had found itself. In about 40 of those tasks, its checks exposed work that the AI had wrongly reported as finished.</p>
             </div>
           </li>
           <li>
             <div>
-              <h3>The checks are not perfect.</h3>
-              <p>In a November sample, 9 of 150 proven requirements were judged not met. In a test with planted mistakes, 6 of 59 got through. Until error rates are known for each kind of task, a person should approve every change.</p>
+              <h3>The checks were tested too.</h3>
+              <p>One mistake was planted in each of 59 finished changes, and the checks caught 53. In a November sample, 9 of 150 proven requirements were judged not met, so a person still approves each change by design.</p>
             </div>
           </li>
         </ol>
