@@ -6,13 +6,15 @@ Plain static files: no build step, no dependencies.
 ```
 index.html                              home page (inline styles and scripts)
 assets/site.css, assets/site.js         styles and mobile menu for the inner pages
+favicon.ico, favicon.svg, apple-touch-icon.png   the icons
+assets/og/*.png                         link preview pictures (scripts/og-card.sh)
 research/index.html                     /research/ — list of papers
 research/who-checks-the-ai/index.html   /research/who-checks-the-ai/ — paper page
 research/who-checks-the-ai/who-checks-the-ai.pdf
 ```
 
-All links between pages are relative, so the site works from any static host that serves
-`index.html` for a folder (nginx `index index.html`).
+The inner pages link from the site's root (`/assets/…`, `/research/…`), so a page works with and without
+a slash at the end of its address. The host serves `index.html` for a folder.
 
 ## Preview locally
 
@@ -21,29 +23,15 @@ nice python3 -m http.server 8080
 # open http://localhost:8080/
 ```
 
-## Publish the final paper
-
-"Who checks the AI?" is published as a **draft**: the paper page, the /research/ listing and the
-card on the home page carry a small "Draft" marker. When the paper is final:
-
-1. **Replace the PDF.** Copy the final PDF over `research/who-checks-the-ai/who-checks-the-ai.pdf`
-   (keep the file name, so every link keeps working).
-2. **Remove the draft marker.** Delete every line that contains `data-draft`:
-
-   ```sh
-   grep -rn 'data-draft' --include='*.html' .    # 4 lines: home card, listing, paper page badge and note
-   sed -i '/data-draft/d' index.html research/index.html research/who-checks-the-ai/index.html
-   ```
-
-   If the final abstract or numbers changed, update the abstract and key points in
-   `research/who-checks-the-ai/index.html` and the summaries in `research/index.html` and `index.html`.
-
-The `.draft-badge` and `.draft-note` styles can stay; they are unused once the markers are gone.
-
 ## Add another paper
 
-Copy `research/who-checks-the-ai/` to a new folder, edit its `index.html`, and add an `<li>` with a
-`paper-card` to `research/index.html`.
+1. Copy `research/who-checks-the-ai/` to a new folder and edit its `index.html`: the text, and in the
+   `<head>` the title, description, addresses, dates and `citation_*` tags.
+2. Make its link preview picture: `scripts/og-card.sh assets/og/<slug>.png "KICKER" "TITLE" "SUBTITLE" "endurer.tech/research"`.
+3. Add an `<li>` with a `paper-card` to `research/index.html`.
+
+A new version of a paper: copy the PDF over the old one (keep the file name) and update the abstract and
+key points on its page.
 
 ## Deploy
 
@@ -54,7 +42,7 @@ GitHub release of this repository, empties its web root `/www` and unpacks the a
 To publish:
 
 1. Merge to `main` and push.
-2. On `main`, run `scripts/release.sh vX.Y.Z` (the next version). It packs `index.html`, `assets/`
+2. On `main`, run `scripts/release.sh vX.Y.Z` (the next version). It packs `index.html`, the icons, `assets/`
    and `research/` (never `README.md` or `scripts/`) and creates the GitHub release.
 3. Restart the server in the panel. endurer.tech, .nl, .net and .org serve the new release.
 

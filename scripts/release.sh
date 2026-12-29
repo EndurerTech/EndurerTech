@@ -4,7 +4,7 @@
 #
 #   scripts/release.sh v1.2.0        then restart the server in the panel
 #
-# Only the public site goes into the archive: index.html and the assets/ and research/ folders as committed on main.
+# Only the public site goes into the archive: index.html, the icons and the assets/ and research/ folders as committed on main.
 # README.md, scripts/ and other repository files are never published.
 set -euo pipefail
 TAG="${1:-}"
@@ -15,7 +15,7 @@ cd "$(dirname "$0")/.."
 git fetch -q origin
 [[ "$(git rev-parse HEAD)" == "$(git rev-parse origin/main)" ]] || { echo "main is not the same as origin/main: push or pull first" >&2; exit 1; }
 git rev-parse -q --verify "refs/tags/$TAG" >/dev/null && { echo "tag $TAG exists already" >&2; exit 1; }
-PUBLIC=(index.html)
+PUBLIC=(index.html favicon.ico favicon.svg apple-touch-icon.png)
 for d in assets research; do [[ -d "$d" ]] && PUBLIC+=("$d"); done
 OUT="$(mktemp -d)"; trap 'rm -rf "$OUT"' EXIT
 git archive --format=tar.gz -o "$OUT/endurer-site.tar.gz" HEAD -- "${PUBLIC[@]}"
